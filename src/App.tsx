@@ -91,7 +91,7 @@ const homeContent = {
     role: 'Fullstack Developer',
     location: 'Curitiba, PR, Brazil',
     intro:
-      'Hi! My name is Breno and I build complete web applications, from frontend to backend, focused on simplicity, performance, and user experience.',
+      'Hi! My name is Breno and I develop complete web applications, from frontend to backend, focused on simplicity, usability, and user experience.',
     photoAlt: 'Profile image of Breno Abreu',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
@@ -774,7 +774,7 @@ const valuesContent = {
       {
         title: 'Planos para o futuro',
         description:
-          'Para o futuro, tenho interesse em aprofundar minha formação com especializações em UX Engineering e Engenharia de Software. Também quero me desenvolver cada vez mais na área de Inteligência Artificial, especialmente em como aplicar IA de forma prática, responsável e integrada às aplicações que desenvolvo.',
+          'Para o futuro, tenho interesse em aprofundar meus conhecimentos em UX Engineering e Engenharia de Software. Também quero me desenvolver cada vez mais na área de Inteligência Artificial, especialmente em como aplicar IA de forma prática, responsável e integrada às aplicações que desenvolvo.',
       },
     ],
   },
@@ -790,7 +790,7 @@ const valuesContent = {
       {
         title: 'Future plans',
         description:
-          'For the future, I am interested in deepening my education through specializations in UX Engineering and Software Engineering. I also want to keep growing in the area of Artificial Intelligence, especially in how to apply AI in practical, responsible ways integrated into the applications I build.',
+          'For the future, I am interested in deepening my knowledge in UX Engineering and Software Engineering. I also want to keep growing in the area of Artificial Intelligence, especially in how to apply AI in practical, responsible ways integrated into the applications I build.',
       },
     ],
   },

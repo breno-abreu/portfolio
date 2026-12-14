@@ -587,9 +587,9 @@ const skillsContent = {
       {
         title: 'Assistentes de Programação com IA',
         description:
-          'Experiência utilizando Cursor e ChatGPT como auxiliares de programação, pesquisa, revisão e aceleração de desenvolvimento.',
+          'Experiência utilizando Cursor, ChatGPT e Claude como auxiliares de programação, pesquisa, revisão e aceleração de desenvolvimento.',
         icon: 'aiTools',
-        keywords: ['Cursor', 'ChatGPT', 'Code Review', 'Pesquisa', 'Produtividade'],
+        keywords: ['Cursor', 'ChatGPT', 'Claude', 'Code Review', 'Pesquisa', 'Produtividade'],
       },
     ],
   },
@@ -654,9 +654,9 @@ const skillsContent = {
       {
         title: 'AI Programming Assistants',
         description:
-          'Experience using Cursor and ChatGPT as programming assistants for research, review, and faster development workflows.',
+          'Experience using Cursor, ChatGPT, and Claude as programming assistants for research, review, and faster development workflows.',
         icon: 'aiTools',
-        keywords: ['Cursor', 'ChatGPT', 'Code Review', 'Research', 'Productivity'],
+        keywords: ['Cursor', 'ChatGPT', 'Claude', 'Code Review', 'Research', 'Productivity'],
       },
     ],
   },

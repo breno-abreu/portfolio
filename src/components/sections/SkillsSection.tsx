@@ -6,7 +6,7 @@ import {
   FaLanguage,
   FaUsers,
 } from 'react-icons/fa'
-import { SiJavascript, SiSap } from 'react-icons/si'
+import { SiClaude, SiJavascript, SiSap } from 'react-icons/si'
 import type { IconType } from 'react-icons'
 import { assetUrl } from '../../lib/assetUrl'
 
@@ -47,11 +47,10 @@ const skillIcons: Partial<Record<SkillIcon, IconType>> = {
   languages: FaLanguage,
   platforms: SiSap,
   deploy: FaDocker,
+  aiTools: SiClaude,
 }
 
-const brandIconSources: Partial<Record<SkillIcon, string>> = {
-  aiTools: '/brand-icons/cursor.svg',
-}
+const brandIconSources: Partial<Record<SkillIcon, string>> = {}
 
 export function SkillsSection({ content }: SkillsSectionProps) {
   return (

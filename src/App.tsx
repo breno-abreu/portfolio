@@ -89,7 +89,7 @@ const navItems = {
 const homeContent = {
   pt: {
     name: 'Breno Abreu',
-    role: 'Desenvolvedor Fullstack',
+    role: 'Analista de Sistemas',
     location: 'Curitiba, PR, Brasil',
     intro:
       'Olá! Me chamo Breno e desenvolvo aplicações web completas, do frontend ao backend, focadas em simplicidade, usabilidade e experiência do usuário.',
@@ -104,7 +104,7 @@ const homeContent = {
   },
   en: {
     name: 'Breno Abreu',
-    role: 'Fullstack Developer',
+    role: 'Software Developer',
     location: 'Curitiba, PR, Brazil',
     intro:
       'Hi! My name is Breno and I develop complete web applications, from frontend to backend, focused on simplicity, usability, and user experience.',
@@ -928,20 +928,6 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
-
-  useEffect(() => {
-    // Follow the system theme until the visitor picks one manually.
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-
-    function handleSystemThemeChange(event: MediaQueryListEvent) {
-      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-        setTheme(event.matches ? 'dark' : 'light')
-      }
-    }
-
-    media.addEventListener('change', handleSystemThemeChange)
-    return () => media.removeEventListener('change', handleSystemThemeChange)
-  }, [])
 
   function handleThemeToggle(origin?: TransitionOrigin) {
     const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark'

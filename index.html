@@ -12,12 +12,11 @@
     <title>Breno Abreu</title>
     <script>
       (function () {
+        // Light by default; dark only when the visitor picked it manually.
         try {
-          var stored = localStorage.getItem('portfolio:theme')
-          var dark = stored
-            ? stored === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-          if (dark) document.documentElement.classList.add('dark')
+          if (localStorage.getItem('portfolio:theme') === 'dark') {
+            document.documentElement.classList.add('dark')
+          }
         } catch (error) {}
       })()
     </script>

@@ -30,6 +30,10 @@ html {
   scroll-behavior: smooth;
 }
 
+.app-shell {
+  @apply min-h-dvh bg-[#fbf7ef] text-neutral-950 transition-colors duration-300;
+}
+
 body {
   min-width: 320px;
   min-height: 100dvh;
@@ -139,6 +143,10 @@ a:focus-visible {
 
 .mobile-nav-icon {
   @apply size-4 shrink-0 text-current;
+}
+
+.theme-toggle {
+  @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white/80 text-neutral-700 shadow-md shadow-neutral-950/15 transition duration-200 hover:-translate-y-0.5 hover:border-green-800 hover:text-green-900;
 }
 
 .language-switcher {
@@ -260,28 +268,31 @@ a:focus-visible {
 
 .journey-date {
   @apply inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm;
-  border-color: color-mix(in srgb, var(--journey-theme, #166534) 72%, black);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--journey-theme, #15803d) 88%, black),
-    color-mix(in srgb, var(--journey-theme, #166534) 78%, black)
+  border-color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #166534) 72%, black));
+  background: var(
+    --journey-accent,
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--journey-theme, #15803d) 88%, black),
+      color-mix(in srgb, var(--journey-theme, #166534) 78%, black)
+    )
   );
 }
 
 .journey-duration {
   @apply inline-flex rounded-full border bg-white px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] shadow-sm;
-  border-color: color-mix(in srgb, var(--journey-theme, #166534) 70%, black);
-  color: color-mix(in srgb, var(--journey-theme, #166534) 72%, black);
+  border-color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #166534) 70%, black));
+  color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #166534) 72%, black));
 }
 
 .journey-card {
   @apply rounded-[1.25rem] border bg-white px-5 pb-5 pt-4 transition duration-300;
-  border-color: color-mix(in srgb, var(--journey-theme, #16a34a) 55%, white);
+  border-color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #16a34a) 55%, white));
   box-shadow: 0 10px 28px -16px rgba(23, 23, 23, 0.22);
 }
 
 .journey-card:hover {
-  border-color: color-mix(in srgb, var(--journey-theme, #16a34a) 72%, white);
+  border-color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #16a34a) 72%, white));
   box-shadow: 0 12px 32px -14px rgba(23, 23, 23, 0.28);
 }
 
@@ -567,113 +578,106 @@ a:focus-visible {
   @apply max-h-8 max-w-8;
 }
 
-.hobby-card {
-  @apply relative h-[26rem] overflow-hidden rounded-[1.25rem] border border-neutral-200/80 bg-neutral-950 shadow-sm shadow-neutral-950/10 sm:h-[30rem] lg:h-[34rem];
+/* Hobbies: bento grid — one text tile + three photos per hobby */
+.hobby-bento {
+  @apply grid grid-cols-2 gap-3 sm:gap-4;
+  grid-template-rows: auto 9rem 9rem 11rem;
 }
 
-.hobby-carousel {
-  @apply relative isolate h-full min-h-0;
+.hobby-bento[data-layout='photo'],
+.hobby-bento[data-layout='stage'] {
+  grid-template-areas:
+    't t'
+    'a b'
+    'a b'
+    'c c';
 }
 
-.hobby-carousel-viewport {
-  @apply relative h-full min-h-0 w-full touch-pan-y overflow-hidden bg-neutral-950;
+.hobby-bento[data-layout='journey'] {
+  grid-template-rows: auto 10rem 10rem 9rem;
+  grid-template-areas:
+    't t'
+    'a a'
+    'a a'
+    'b c';
 }
 
-.hobby-carousel-slide {
-  @apply absolute inset-0 opacity-0 transition-opacity duration-700 ease-out;
-}
+@media (min-width: 640px) {
+  .hobby-bento {
+    grid-template-rows: auto 12rem 12rem 15rem;
+  }
 
-.hobby-carousel-slide[data-active='true'] {
-  @apply opacity-100;
-}
-
-.hobby-carousel-image-blur {
-  @apply absolute inset-0 h-full w-full scale-125 object-cover blur-2xl;
-}
-
-.hobby-carousel-image {
-  @apply relative z-[1] h-full w-full object-contain;
-}
-
-.hobby-carousel-nav {
-  @apply absolute top-1/2 z-20 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/40 text-white shadow-lg shadow-black/25 backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-green-900/90 focus-visible:scale-105 focus-visible:bg-green-900/90 active:scale-95;
-}
-
-.hobby-carousel-nav-prev {
-  @apply left-3;
-}
-
-.hobby-carousel-nav-next {
-  @apply right-3;
-}
-
-.hobby-carousel-dots {
-  @apply absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1.5 backdrop-blur-md;
-}
-
-@media (min-width: 768px) {
-  .hobby-carousel-dots {
-    @apply bottom-40 left-7 z-30 translate-x-0;
+  .hobby-bento[data-layout='journey'] {
+    grid-template-rows: auto 13rem 13rem 12rem;
   }
 }
 
-.hobby-carousel-dot {
-  @apply size-2 cursor-pointer rounded-full border-0 bg-white/45 p-0 transition duration-200 hover:bg-white/80;
+@media (min-width: 1024px) {
+  .hobby-bento,
+  .hobby-bento[data-layout='journey'] {
+    @apply grid-cols-4;
+    grid-template-rows: minmax(16rem, auto) minmax(16rem, auto);
+  }
+
+  .hobby-bento[data-layout='photo'] {
+    grid-template-areas:
+      'a t t b'
+      'a c c b';
+  }
+
+  .hobby-bento[data-layout='stage'] {
+    grid-template-areas:
+      'a c c b'
+      'a t t b';
+  }
+
+  .hobby-bento[data-layout='journey'] {
+    grid-template-areas:
+      'a a b t'
+      'a a c t';
+  }
 }
 
-.hobby-carousel-dot[data-active='true'] {
-  @apply w-5 bg-white;
+.hobby-bento-text {
+  @apply flex flex-col gap-3 rounded-[1.25rem] border border-neutral-200/80 bg-white p-5 shadow-sm shadow-neutral-950/5 sm:p-6;
+  grid-area: t;
 }
 
-.hobby-card-body {
-  @apply absolute inset-x-0 bottom-0 z-20 max-w-none bg-gradient-to-t from-black/85 via-black/55 to-transparent px-5 pb-5 pt-24 sm:px-7 sm:pb-6 sm:pt-28;
+.hobby-bento-text h3 {
+  @apply text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl;
 }
 
-.hobby-card-body h3 {
-  @apply text-xl font-semibold text-white drop-shadow-sm sm:text-2xl;
+.hobby-bento-text p {
+  @apply text-[0.9375rem] leading-relaxed text-neutral-600;
 }
 
-.hobby-card-body p {
-  @apply mt-2 text-sm leading-7 text-white/92 drop-shadow-sm sm:text-base;
+@media (min-width: 1024px) {
+  .hobby-bento-text {
+    @apply justify-center;
+  }
 }
 
-/* Mobile: photo on top, text below — no overlay covering the image */
-@media (max-width: 767px) {
-  .hobby-card {
-    @apply flex h-auto flex-col bg-white;
+.hobby-bento-photo {
+  @apply relative m-0 min-h-0 overflow-hidden rounded-[1.25rem] bg-neutral-200 shadow-sm shadow-neutral-950/10;
+}
+
+.hobby-bento-photo img {
+  @apply absolute inset-0 h-full w-full object-cover transition duration-700 ease-out;
+}
+
+@media (hover: hover) {
+  .hobby-bento-photo:hover img {
+    @apply scale-105;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-bento-photo img {
+    @apply transition-none;
   }
 
-  .hobby-carousel {
-    @apply h-56 w-full shrink-0 sm:h-64;
-  }
-
-  .hobby-carousel-nav {
-    @apply size-8;
-  }
-
-  .hobby-carousel-nav-prev {
-    @apply left-2;
-  }
-
-  .hobby-carousel-nav-next {
-    @apply right-2;
-  }
-
-  .hobby-carousel-dots {
-    @apply bottom-3;
-  }
-
-  .hobby-card-body {
-    @apply relative inset-auto bg-none px-4 py-4 pt-4;
-    background-image: none;
-  }
-
-  .hobby-card-body h3 {
-    @apply text-lg text-neutral-950 drop-shadow-none;
-  }
-
-  .hobby-card-body p {
-    @apply mt-2 text-sm leading-6 text-neutral-700 drop-shadow-none;
+  .hobby-bento-photo:hover img {
+    @apply scale-100;
   }
 }
 
@@ -717,6 +721,22 @@ a:focus-visible {
   @apply text-justify;
 }
 
+.site-footer-contact {
+  @apply flex flex-col items-center gap-3 border-t border-neutral-200/70 pt-5 sm:flex-row sm:justify-center sm:gap-5;
+}
+
+.site-footer-contact-title {
+  @apply text-xs font-semibold uppercase tracking-[0.3em] text-green-700;
+}
+
+.site-footer-contact-list {
+  @apply m-0 flex list-none flex-wrap items-center justify-center gap-x-5 gap-y-2 p-0;
+}
+
+.site-footer-contact-link {
+  @apply inline-flex items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-green-800 focus-visible:text-green-800;
+}
+
 .site-footer-copyright {
   @apply border-t border-neutral-200/70 pt-5 text-center font-semibold text-neutral-800;
 }
@@ -749,4 +769,342 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Theme switch: liquid reveal driven by src/lib/themeTransition.ts */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ------------------------------------------------------------------
+   Dark theme
+   Warm, slightly green-tinted darks that mirror the cream (#fbf7ef)
+   and green palette of the light theme. Enabled by `.dark` on <html>.
+   ------------------------------------------------------------------ */
+.dark {
+  color-scheme: dark;
+  --dark-page: #10120f;
+  --dark-surface: #181b16;
+  --dark-surface-raised: #20241e;
+  --dark-line: rgb(242 238 229 / 0.1);
+  --dark-line-strong: rgb(242 238 229 / 0.2);
+  --dark-ink: #f2eee5;
+  --dark-ink-soft: #d5d0c5;
+  --dark-ink-muted: #a6a195;
+  --dark-accent: #6fd394;
+  --dark-accent-strong: #9be4b4;
+  background: var(--dark-page);
+}
+
+.dark .app-shell {
+  background: var(--dark-page);
+  color: var(--dark-ink);
+}
+
+/* Inline text utilities used by the section components */
+.dark .text-neutral-950,
+.dark .text-neutral-900 {
+  color: var(--dark-ink);
+}
+
+.dark .text-neutral-800,
+.dark .text-neutral-700 {
+  color: var(--dark-ink-soft);
+}
+
+.dark .text-neutral-600,
+.dark .text-neutral-500 {
+  color: var(--dark-ink-muted);
+}
+
+.dark .text-green-700 {
+  color: var(--dark-accent);
+}
+
+.dark .decoration-green-700 {
+  text-decoration-color: rgb(111 211 148 / 0.5);
+}
+
+.dark .hover\:text-green-900:hover {
+  color: var(--dark-accent-strong);
+}
+
+.dark .ring-neutral-950\/10 {
+  --tw-ring-color: rgb(242 238 229 / 0.08);
+}
+
+/* Navbar */
+.dark .site-navbar {
+  border-color: var(--dark-line);
+  background: rgb(16 18 15 / 0.85);
+  color: var(--dark-ink);
+  box-shadow:
+    0 12px 26px -20px rgb(0 0 0 / 0.9),
+    0 2px 10px -8px rgb(0 0 0 / 0.7);
+}
+
+.dark .brand-link {
+  color: var(--dark-ink);
+}
+
+.dark .brand-link:hover,
+.dark .nav-link[data-active='true'],
+.dark .mobile-nav-link[data-active='true'] {
+  color: var(--dark-accent);
+}
+
+.dark .nav-link {
+  color: var(--dark-ink-muted);
+}
+
+.dark .nav-link:hover {
+  background: rgb(242 238 229 / 0.07);
+  color: var(--dark-ink);
+}
+
+.dark .nav-link::after,
+.dark .mobile-nav-link[data-active='true']::before {
+  background: var(--dark-accent);
+}
+
+.dark .mobile-menu-button,
+.dark .theme-toggle,
+.dark .email-copy-button,
+.dark .hero-button-secondary {
+  border-color: var(--dark-line-strong);
+  background: var(--dark-surface-raised);
+  color: var(--dark-ink-soft);
+}
+
+.dark .mobile-menu-button:hover,
+.dark .theme-toggle:hover,
+.dark .email-copy-button:hover,
+.dark .hero-button-secondary:hover {
+  border-color: var(--dark-accent);
+  color: var(--dark-accent);
+}
+
+.dark .mobile-nav-panel {
+  border-color: var(--dark-line);
+  background: var(--dark-surface);
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+}
+
+.dark .mobile-nav-link {
+  color: var(--dark-ink-soft);
+}
+
+.dark .mobile-nav-link:hover {
+  background: rgb(242 238 229 / 0.06);
+  color: var(--dark-ink);
+}
+
+.dark .language-switcher {
+  border-color: var(--dark-line-strong);
+  background: rgb(242 238 229 / 0.05);
+}
+
+.dark .language-button:hover,
+.dark .language-button:focus-visible {
+  background: rgb(242 238 229 / 0.1);
+}
+
+.dark .language-button[data-active='true'] {
+  background: var(--dark-surface-raised);
+  --tw-ring-color: var(--dark-line-strong);
+}
+
+/* Buttons */
+.dark .hero-button-primary {
+  background: var(--dark-ink);
+  color: var(--dark-page);
+}
+
+.dark .hero-button-primary:hover {
+  background: #15803d;
+  color: #fff;
+}
+
+.dark .project-demo-soon:hover {
+  border-color: var(--dark-line-strong);
+  color: var(--dark-ink-soft);
+}
+
+.dark .hero-button,
+.dark .hero-icon-button,
+.dark .navbar-contact-button {
+  --tw-shadow-color: rgb(0 0 0 / 0.45);
+}
+
+/* Journey */
+.dark .journey-marker {
+  border-color: var(--dark-page);
+}
+
+.dark .journey-card {
+  background: var(--dark-surface);
+  border-color: var(
+    --journey-accent,
+    color-mix(in srgb, var(--journey-theme, #16a34a) 45%, var(--dark-surface))
+  );
+  box-shadow: 0 10px 28px -16px rgb(0 0 0 / 0.8);
+}
+
+.dark .journey-card:hover {
+  border-color: var(
+    --journey-accent,
+    color-mix(in srgb, var(--journey-theme, #16a34a) 70%, var(--dark-surface))
+  );
+}
+
+.dark .journey-duration {
+  background: var(--dark-surface);
+  border-color: var(--journey-accent, color-mix(in srgb, var(--journey-theme, #16a34a) 70%, white));
+  color: color-mix(in srgb, var(--journey-theme, #16a34a) 55%, white);
+}
+
+.dark .journey-link {
+  color: var(--dark-accent);
+  text-decoration-color: rgb(111 211 148 / 0.4);
+}
+
+.dark .journey-link:hover {
+  color: var(--dark-accent-strong);
+}
+
+/* Logos made for light backgrounds get a soft light chip */
+.dark .journey-logo {
+  background: #f6f3ec;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.6rem;
+}
+
+.dark .journey-logo[src*='mahle'],
+.dark .journey-logo[src*='apre'] {
+  background: transparent;
+  padding: 0;
+}
+
+/* Projects */
+.dark .project-card {
+  border-color: var(--dark-line);
+  background: rgb(24 27 22 / 0.7);
+}
+
+.dark .project-image-wrap,
+.dark .hobby-bento-photo {
+  background: var(--dark-surface-raised);
+  --tw-shadow-color: rgb(0 0 0 / 0.5);
+}
+
+.dark .project-private-badge {
+  border-color: var(--dark-line-strong);
+  background: var(--dark-surface-raised);
+  color: var(--dark-ink-muted);
+}
+
+.dark .project-open-badge {
+  border-color: rgb(111 211 148 / 0.3);
+  background: rgb(20 83 45 / 0.35);
+  color: var(--dark-accent);
+}
+
+/* Skills */
+.dark .skill-card {
+  border-color: var(--dark-line);
+  background:
+    linear-gradient(145deg, rgb(30 34 28 / 0.96), rgb(21 24 19 / 0.92)),
+    radial-gradient(circle at 12% 10%, rgb(255 255 255 / 0.04), transparent 18rem);
+}
+
+.dark .skill-card:hover {
+  border-color: var(--dark-line-strong);
+  --tw-shadow-color: rgb(0 0 0 / 0.55);
+}
+
+.dark .skill-card::before {
+  opacity: 0.3;
+}
+
+.dark .skill-card::after {
+  background: rgb(111 211 148 / 0.06);
+}
+
+.dark .skill-icon[data-skill-icon] {
+  color: var(--dark-ink-soft);
+}
+
+.dark .skill-brand-icon {
+  filter: grayscale(1) brightness(0) invert(0.82);
+}
+
+/* Hobbies, contact and footer surfaces */
+.dark .hobby-bento-text,
+.dark .contact-card {
+  border-color: var(--dark-line);
+  background: var(--dark-surface);
+}
+
+.dark .hobby-bento-text h3 {
+  color: var(--dark-ink);
+}
+
+.dark .hobby-bento-text p {
+  color: var(--dark-ink-muted);
+}
+
+.dark .value-card {
+  border-color: var(--dark-accent);
+}
+
+.dark .value-icon,
+.dark .site-footer-contact-title {
+  color: var(--dark-accent);
+}
+
+.dark .site-footer {
+  border-color: var(--dark-line);
+  background: rgb(242 238 229 / 0.02);
+  color: var(--dark-ink-muted);
+}
+
+.dark .site-footer-notes {
+  color: var(--dark-ink-muted);
+}
+
+.dark .site-footer-contact,
+.dark .site-footer-copyright {
+  border-color: var(--dark-line);
+}
+
+.dark .site-footer-copyright {
+  color: var(--dark-ink-soft);
+}
+
+.dark .site-footer-contact-link {
+  color: var(--dark-ink-soft);
+}
+
+.dark .site-footer-contact-link:hover,
+.dark .site-footer-contact-link:focus-visible,
+.dark .footer-link {
+  color: var(--dark-accent);
+}
+
+.dark .footer-link {
+  text-decoration-color: rgb(111 211 148 / 0.35);
+}
+
+.dark .footer-link:hover {
+  color: var(--dark-accent-strong);
+  text-decoration-color: var(--dark-accent-strong);
 }

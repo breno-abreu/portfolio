@@ -6,13 +6,16 @@ import {
   Home,
   Mail,
   Menu,
+  Moon,
   Sparkles,
+  Sun,
   UserRound,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import type { Language } from '../App'
+import type { Language, Theme } from '../App'
+import type { TransitionOrigin } from '../lib/themeTransition'
 import { assetUrl } from '../lib/assetUrl'
 
 type NavItem = {
@@ -26,6 +29,8 @@ type NavbarProps = {
   navItems: NavItem[]
   activeSection: string
   onLanguageChange: (language: Language) => void
+  theme: Theme
+  onThemeToggle: (origin?: TransitionOrigin) => void
   onNavItemClick: (sectionId: string) => void
 }
 
@@ -46,6 +51,8 @@ export function Navbar({
   navItems,
   activeSection,
   onLanguageChange,
+  theme,
+  onThemeToggle,
   onNavItemClick,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -149,6 +156,23 @@ export function Navbar({
             <Mail className="size-4" aria-hidden="true" />
             <span>{text.contactLabel}</span>
           </a>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect()
+              onThemeToggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+            }}
+            aria-label={theme === 'dark' ? text.switchToLightTheme : text.switchToDarkTheme}
+            title={theme === 'dark' ? text.switchToLightTheme : text.switchToDarkTheme}
+          >
+            {theme === 'dark' ? (
+              <Sun className="size-[1.125rem]" aria-hidden="true" />
+            ) : (
+              <Moon className="size-[1.125rem]" aria-hidden="true" />
+            )}
+          </button>
 
           <div className="language-switcher" aria-label={text.languageLabel}>
             {languageOptions.map((option) => (

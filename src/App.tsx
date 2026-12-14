@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Mail } from 'lucide-react'
+import { FileText, Mail } from 'lucide-react'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { Navbar } from './components/Navbar'
 import { AboutSection } from './components/sections/AboutSection'
 import type { AboutContent } from './components/sections/AboutSection'
-import { ContactSection } from './components/sections/ContactSection'
+import {
+  ContactSection,
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from './components/sections/ContactSection'
 import type { ContactContent } from './components/sections/ContactSection'
 import { HobbiesSection } from './components/sections/HobbiesSection'
 import type { HobbiesContent } from './components/sections/HobbiesSection'
@@ -18,10 +24,16 @@ import type { SkillsContent } from './components/sections/SkillsSection'
 import { ValuesSection } from './components/sections/ValuesSection'
 import type { ValuesContent } from './components/sections/ValuesSection'
 import { useSectionReveal } from './hooks/useSectionReveal'
+import { runThemeTransition, type TransitionOrigin } from './lib/themeTransition'
 
 export type Language = 'pt' | 'en'
+export type Theme = 'light' | 'dark'
 
-const LANGUAGE_STORAGE_KEY = 'portfolio:language'
+// Stores only a language the visitor picked manually. The key changed when
+// automatic detection was added, because the old key was saved on every visit.
+const LANGUAGE_STORAGE_KEY = 'portfolio:language-preference'
+// Same key as the inline script in index.html, which applies the theme before the first paint.
+const THEME_STORAGE_KEY = 'portfolio:theme'
 const EXPERIENCE_START_YEAR = 2023
 const RESUME_URL =
   'https://docs.google.com/document/d/13Ed_C5Bt7cCY0BGdrTreZBnwmcIvmyz4ujherzII7Wc/edit?usp=sharing'
@@ -37,6 +49,8 @@ const copy = {
     switchToPortuguese: 'Português',
     skipToContent: 'Pular para o conteúdo',
     contactLabel: 'Contato',
+    switchToDarkTheme: 'Ativar modo escuro',
+    switchToLightTheme: 'Ativar modo claro',
   },
   en: {
     languageLabel: 'Language',
@@ -44,6 +58,8 @@ const copy = {
     switchToPortuguese: 'Português',
     skipToContent: 'Skip to content',
     contactLabel: 'Contact',
+    switchToDarkTheme: 'Switch to dark mode',
+    switchToLightTheme: 'Switch to light mode',
   },
 } satisfies Record<Language, Record<string, string>>
 
@@ -273,13 +289,22 @@ const journeyContent = {
         logoAlt: 'Logo da SBBD 2024',
       },
       {
-        period: 'Set 2024 - Hoje',
-        duration: getElapsedDurationFrom(2024, 8, 'pt'),
+        period: 'Set 2024 - Set 2026',
+        duration: '2 anos e 1 mês',
         title: 'Desenvolvedor Fullstack em Grupo Negócios Públicos',
         description:
-          'Atualmente trabalho no desenvolvimento de aplicações SPA com ASP.NET, Vue.js e SQL Server para órgãos governamentais e para o próprio grupo. Atuo como desenvolvedor Fullstack no modelo de microsserviços e APIs REST, com experiência bem-sucedida na migração de aplicações monolíticas para microsserviços em um contrato de prestação de serviços em tempo integral.',
+          'Trabalhei no desenvolvimento de aplicações SPA com ASP.NET, Vue.js e SQL Server para órgãos governamentais e para o próprio grupo. Atuei como desenvolvedor Fullstack no modelo de microsserviços e APIs REST, com experiência bem-sucedida na migração de aplicações monolíticas para microsserviços em um contrato de prestação de serviços em tempo integral.',
         logoSrc: '/company-logos/grupo-negocios-publicos.png',
         logoAlt: 'Logo do Grupo Negócios Públicos',
+      },
+      {
+        period: 'Out 2026 - Hoje',
+        duration: getElapsedDurationFrom(2026, 9, 'pt'),
+        title: 'Analista de Sistemas na MAHLE',
+        description:
+          'Atualmente atuo no desenvolvimento de microsserviços e pipelines de ETL com TypeScript e Python, responsáveis por extrair, transformar e disponibilizar dados de forma confiável e escalável para um sistema de consolidação de acesso de dados, que centraliza o acesso de diferentes fontes e torna o consumo dessas informações mais simples e padronizado. Contrato CLT em tempo integral.',
+        logoSrc: '/company-logos/mahle.png',
+        logoAlt: 'Logo da MAHLE',
       },
     ],
   },
@@ -365,13 +390,22 @@ const journeyContent = {
         logoAlt: 'SBBD 2024 logo',
       },
       {
-        period: 'Sep 2024 - Present',
-        duration: getElapsedDurationFrom(2024, 8, 'en'),
+        period: 'Sep 2024 - Sep 2026',
+        duration: '2 years and 1 month',
         title: 'Fullstack Developer at Grupo Negócios Públicos',
         description:
-          'I currently develop SPA applications with ASP.NET, Vue.js, and SQL Server for government agencies and for the group itself. I work as a Fullstack Developer using microservices and REST APIs, with successful experience migrating monolithic applications to microservices in a full-time services contract.',
+          'I developed SPA applications with ASP.NET, Vue.js, and SQL Server for government agencies and for the group itself. I worked as a Fullstack Developer using microservices and REST APIs, with successful experience migrating monolithic applications to microservices in a full-time services contract.',
         logoSrc: '/company-logos/grupo-negocios-publicos.png',
         logoAlt: 'Grupo Negócios Públicos logo',
+      },
+      {
+        period: 'Oct 2026 - Present',
+        duration: getElapsedDurationFrom(2026, 9, 'en'),
+        title: 'Development Specialist at MAHLE',
+        description:
+          'I currently develop microservices and ETL pipelines with TypeScript and Python, responsible for extracting, transforming, and delivering data reliably and at scale to a data access consolidation system, which centralizes access to different sources and makes consuming this information simpler and more consistent. Full-time CLT employment contract.',
+        logoSrc: '/company-logos/mahle.png',
+        logoAlt: 'MAHLE logo',
       },
     ],
   },
@@ -632,8 +666,6 @@ const hobbiesContent = {
   pt: {
     title: 'Hobbies',
     eyebrow: 'Além do código',
-    previousImageLabel: 'Foto anterior',
-    nextImageLabel: 'Próxima foto',
     items: [
       {
         title: 'Fotografia',
@@ -650,7 +682,7 @@ const hobbiesContent = {
           },
           {
             src: '/images/hobbies/photography/photo-3.png',
-            alt: 'Foto macro de trevos com gotas de água',
+            alt: 'Foto minimalista de uma escada de concreto refletida na água',
           },
         ],
       },
@@ -697,8 +729,6 @@ const hobbiesContent = {
   en: {
     title: 'Hobbies',
     eyebrow: 'Beyond code',
-    previousImageLabel: 'Previous photo',
-    nextImageLabel: 'Next photo',
     items: [
       {
         title: 'Photography',
@@ -715,7 +745,7 @@ const hobbiesContent = {
           },
           {
             src: '/images/hobbies/photography/photo-3.png',
-            alt: 'Macro photo of clovers with water droplets',
+            alt: 'Minimalist photo of concrete stairs reflected in water',
           },
         ],
       },
@@ -835,6 +865,9 @@ const footerContent = {
     ai:
       'Ferramentas de IA foram utilizadas como apoio no processo de desenvolvimento.',
     githubLabel: 'Ver projeto no GitHub',
+    contactTitle: 'Contato',
+    resumeLabel: 'Currículo',
+    resumeUrl: RESUME_URL,
   },
   en: {
     copyright: '© 2026 Breno Abreu. Original content, design, and photography.',
@@ -845,6 +878,9 @@ const footerContent = {
     ai:
       'AI tools were used as support during the development process.',
     githubLabel: 'View project on GitHub',
+    contactTitle: 'Contact',
+    resumeLabel: 'Resume',
+    resumeUrl: RESUME_URL_EN,
   },
 } satisfies Record<
   Language,
@@ -854,15 +890,31 @@ const footerContent = {
     photos: string
     ai: string
     githubLabel: string
+    contactTitle: string
+    resumeLabel: string
+    resumeUrl: string
   }
 >
 
-function getStoredLanguage(): Language {
-  return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'pt'
+function getInitialLanguage(): Language {
+  const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+
+  if (storedLanguage === 'pt' || storedLanguage === 'en') {
+    return storedLanguage
+  }
+
+  // English by default; Portuguese only when it is the browser's main language.
+  const browserLanguage = navigator.languages?.[0] ?? navigator.language ?? ''
+  return browserLanguage.toLowerCase().startsWith('pt') ? 'pt' : 'en'
+}
+
+function getInitialTheme(): Theme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
 function App() {
-  const [language, setLanguage] = useState<Language>(getStoredLanguage)
+  const [language, setLanguage] = useState<Language>(getInitialLanguage)
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const [activeSection, setActiveSection] = useState('home')
   const text = copy[language]
   const aboutContent = getAboutContent(getExperienceYears())
@@ -871,8 +923,40 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
   }, [language])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+  }, [theme])
+
+  useEffect(() => {
+    // Follow the system theme until the visitor picks one manually.
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+
+    function handleSystemThemeChange(event: MediaQueryListEvent) {
+      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+        setTheme(event.matches ? 'dark' : 'light')
+      }
+    }
+
+    media.addEventListener('change', handleSystemThemeChange)
+    return () => media.removeEventListener('change', handleSystemThemeChange)
+  }, [])
+
+  function handleThemeToggle(origin?: TransitionOrigin) {
+    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+
+    runThemeTransition(() => {
+      document.documentElement.classList.toggle('dark', nextTheme === 'dark')
+      setTheme(nextTheme)
+    }, origin)
+  }
+
+  function handleLanguageChange(nextLanguage: Language) {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage)
+    setLanguage(nextLanguage)
+  }
 
   useEffect(() => {
     const sectionIds = navItems[language].map((item) => item.href.replace('#', ''))
@@ -929,7 +1013,7 @@ function App() {
   }, [language])
 
   return (
-    <div className="min-h-dvh bg-[#fbf7ef] text-neutral-950 transition-colors duration-300">
+    <div className="app-shell">
       <a className="skip-link" href="#main-content">
         {text.skipToContent}
       </a>
@@ -938,7 +1022,9 @@ function App() {
         text={text}
         navItems={navItems[language]}
         activeSection={activeSection}
-        onLanguageChange={setLanguage}
+        onLanguageChange={handleLanguageChange}
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
         onNavItemClick={setActiveSection}
       />
       {activeSection !== 'contact' ? (
@@ -983,6 +1069,53 @@ function App() {
               </p>
             </div>
           </div>
+
+          <nav className="site-footer-contact" aria-label={footerContent[language].contactTitle}>
+            <span className="site-footer-contact-title">
+              {footerContent[language].contactTitle}
+            </span>
+            <ul className="site-footer-contact-list">
+              <li>
+                <a className="site-footer-contact-link" href={`mailto:${EMAIL}`}>
+                  <Mail className="size-4" aria-hidden="true" />
+                  {EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  className="site-footer-contact-link"
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaLinkedinIn className="size-4" aria-hidden="true" />
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  className="site-footer-contact-link"
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaGithub className="size-4" aria-hidden="true" />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  className="site-footer-contact-link"
+                  href={footerContent[language].resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FileText className="size-4" aria-hidden="true" />
+                  {footerContent[language].resumeLabel}
+                </a>
+              </li>
+            </ul>
+          </nav>
 
           <p className="site-footer-copyright">
             {footerContent[language].copyright}

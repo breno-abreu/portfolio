@@ -30,7 +30,12 @@ const logoThemeColors: Record<string, string> = {
   'erbd.png': '#1FA855',
   'sbbd.png': '#6B7C8F',
   'grupo-negocios-publicos.png': '#E53935',
+  'mahle.png': '#004186',
 }
+
+// Logos whose brand color is used as-is on badges and card border,
+// instead of the default darker/lighter tints.
+const exactThemeLogos = new Set(['mahle.png'])
 
 function getLogoThemeColor(logoSrc?: string) {
   if (!logoSrc) {
@@ -44,9 +49,19 @@ function getLogoThemeColor(logoSrc?: string) {
 function themeStyle(logoSrc?: string): CSSProperties | undefined {
   const themeColor = getLogoThemeColor(logoSrc)
 
-  return themeColor
-    ? ({ '--journey-theme': themeColor } as CSSProperties)
-    : undefined
+  if (!themeColor) {
+    return undefined
+  }
+
+  const fileName = logoSrc?.split('/').pop() ?? ''
+
+  const style: Record<string, string> = { '--journey-theme': themeColor }
+
+  if (exactThemeLogos.has(fileName)) {
+    style['--journey-accent'] = themeColor
+  }
+
+  return style as CSSProperties
 }
 
 export function JourneySection({ content }: JourneySectionProps) {

@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Check, Copy, FileText, Mail } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 
-const EMAIL = 'breno2601@gmail.com'
+export const EMAIL = 'breno2601@gmail.com'
+export const GITHUB_URL = 'https://github.com/breno-abreu'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/breno-abreu-37b610126/'
 
 export type ContactContent = {
   title: string
@@ -52,7 +54,7 @@ export function ContactSection({ content }: ContactSectionProps) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               className="hero-icon-button hero-button-primary"
-              href="https://github.com/breno-abreu"
+              href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
               aria-label={content.githubLabel}
@@ -62,7 +64,7 @@ export function ContactSection({ content }: ContactSectionProps) {
             </a>
             <a
               className="hero-icon-button hero-button-secondary"
-              href="https://www.linkedin.com/in/breno-abreu-37b610126/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer"
               aria-label={content.linkedinLabel}
